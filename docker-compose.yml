@@ -1,0 +1,10 @@
+services:
+  hydrawise-mcp:
+    image: ghcr.io/b3nw/hydrawise-mcp:latest
+    container_name: hydrawise-mcp
+    restart: unless-stopped
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      - HYDRAWISE_API_KEY=${HYDRAWISE_API_KEY}
+      - HYDRAWISE_ALLOW_WRITES=${HYDRAWISE_ALLOW_WRITES:-false}
