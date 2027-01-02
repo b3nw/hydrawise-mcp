@@ -216,6 +216,11 @@ def hydrawise_api(endpoint: str, params: str = "{}") -> str:
 # --- Health Check & App ---
 
 
+async def live(request):
+    """Lightweight liveness probe without upstream API calls."""
+    return JSONResponse({"status": "ok", "version": VERSION})
+
+
 async def health(request):
     """Health check endpoint."""
     if not HYDRAWISE_API_KEY:
@@ -247,7 +252,8 @@ def create_app() -> Starlette:
     mcp_app = mcp.http_app()
     return Starlette(
         routes=[
-            Route("/health", health),
+            Route("/live", live, methods=["GET"]),
+            Route("/health", health, methods=["GET"]),
             Mount("/", app=mcp_app),
         ],
         lifespan=mcp_app.lifespan,
